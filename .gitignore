@@ -1,7 +1,1 @@
-__pycache__/
-*.py[cod]
-.venv/
-.env
-qdrant_local*/
-results_*.csv
-.ipynb_checkpoints/
+
