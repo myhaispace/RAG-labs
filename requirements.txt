@@ -1,9 +1,1 @@
-qdrant-client
-fastembed
-ragas
-rapidfuzz
-langchain-ollama
-langchain-text-splitters
-pypdf
-networkx
-pandas
+
