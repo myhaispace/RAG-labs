@@ -14,7 +14,7 @@ Hands-on notebooks for the course **RAG in Practice: from yesterday's patches to
 |---|---|---|---|
 | 1 | Build a basic RAG, then watch it fail | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/myhaispace/RAG-labs/blob/main/lab1/lab1_basic_rag.ipynb) | [PDF](lab1/lab1_handout.pdf) |
 | 2 | Break it, then fix it: six failure scenarios, hybrid search, a reranker | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/myhaispace/RAG-labs/blob/main/lab2/lab2_break_and_fix.ipynb) | [PDF](lab2/lab2_handout.pdf) |
-| 3 | *coming soon* | | |
+| 3 | Evaluate before you believe: golden set, metrics, LLM judge, A/B decision | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/myhaispace/RAG-labs/blob/main/lab3/lab3_evaluate.ipynb) | [PDF](lab3/lab3_handout.pdf) |
 
 **Option 2 — clone.**
 
@@ -44,4 +44,8 @@ lab2/
   lab2_break_and_fix.ipynb
   lab2_handout.pdf
   corpus/                # Lab 1 corpus + a draft amendment and a scanned PDF
+lab3/
+  lab3_evaluate.ipynb
+  lab3_handout.pdf
+  corpus/                # Lab 2 corpus + a fictional ERP extract (CSV)
 ```
