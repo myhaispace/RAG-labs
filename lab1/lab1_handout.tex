@@ -59,7 +59,7 @@
 \newcommand{\ok}{{\color{teal}\ding{51}}}
 \newcommand{\trap}[1]{\par\textbf{\color{amber}Trap.}\enspace #1\par}
 \usepackage{pifont}
-\newcommand{\hd}[1]{\par\vspace{8pt}{\Large\bfseries\color{navy}#1}\par\vspace{-3pt}{\color{blue!40}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\Large\bfseries\color{navy}#1}\par\vspace{-3pt}{\color{blue!40}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}}
 \begin{document}
 \thispagestyle{fancy}
 \begin{tcolorbox}[enhanced,colback=navy,colupper=white,frame hidden,arc=0pt,left=14pt,right=14pt,top=10pt,bottom=10pt]
@@ -75,7 +75,7 @@
 \end{tipbox}
 
 \needspace{8\baselineskip}\hd{Getting started}
-\begin{enumerate}[itemsep=2pt]
+\begin{enumerate}[itemsep=0pt]
 \item Open the notebook \file{lab1\_basic\_rag.ipynb} from the course repository \textbf{github.com/myhaispace/RAG-labs} with the \textbf{Open in Colab} button, then \textbf{File $\to$ Save a copy in Drive}.
 \item In the first code cell, choose a generator, \file{GEN\_BACKEND}:
   \begin{itemize}
@@ -87,7 +87,7 @@
 \end{enumerate}
 
 \needspace{10\baselineskip}\hd{The five steps}
-\begin{tabularx}{\linewidth}{@{}clcY@{}}
+{\small\begin{tabularx}{\linewidth}{@{}clcY@{}}
 \toprule
 & \textbf{Step} & \textbf{Time} & \textbf{What to do and look for}\\
 \midrule
@@ -99,13 +99,14 @@
 5 & Wrap-up & 5 min & Write three observations (back of this sheet).\\
 $\star$ & Going further & as time allows & Optional challenges at the end of the notebook (box below).\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
-\needspace{8\baselineskip}\hd{Three rules for this lab}
-\begin{enumerate}[itemsep=2pt]
+\needspace{8\baselineskip}\hd{Four rules for this lab}
+\begin{enumerate}[itemsep=0pt]
 \item \textbf{One knob at a time.} Change chunk size, \emph{k}, the embedder or the prompt, never two at once.
 \item \textbf{Retrieval first.} If the right passage is not in the sources, the generator is not to blame.
 \item \textbf{A citation is a claim.} Open the cited source and check that it says what the answer says.
+\item \textbf{Every gain has a price.} Read the cost line under each answer (tokens, seconds, estimated \$) and judge a change on accuracy \emph{and} cost.
 \end{enumerate}
 
 
@@ -136,23 +137,27 @@ $\star$ & Going further & as time allows & Optional challenges at the end of the
 
 \begin{tabularx}{\linewidth}{@{}L{4.5cm}Y@{}}
 \toprule
-\textbf{Knob you changed} & \textbf{What you predicted, and what happened}\\
+\textbf{Knob you changed} & \textbf{What you predicted, and what happened (accuracy \emph{and} cost)}\\
 \midrule
-Chunk size (40 / 120 / 300 / 800) & \rule[-0.7cm]{0pt}{1.15cm}\\
-Embedder (tfidf vs e5) & \rule[-0.7cm]{0pt}{1.15cm}\\
-\emph{k} (1 / 3 / 10) & \rule[-0.7cm]{0pt}{1.15cm}\\
-Abstention on / off & \rule[-0.7cm]{0pt}{1.15cm}\\
-Challenge(s): \underline{\hspace{1.5cm}} & \rule[-0.7cm]{0pt}{1.15cm}\\
+Chunk size (40 / 120 / 300 / 800) & \rule[-0.5cm]{0pt}{0.85cm}\\
+Embedder (tfidf vs e5) & \rule[-0.5cm]{0pt}{0.85cm}\\
+\emph{k} (1 / 3 / 10) & \rule[-0.5cm]{0pt}{0.85cm}\\
+Abstention on / off & \rule[-0.5cm]{0pt}{0.85cm}\\
+Challenge(s): \underline{\hspace{1.5cm}} & \rule[-0.5cm]{0pt}{0.85cm}\\
 \bottomrule
 \end{tabularx}
 \renewcommand{\arraystretch}{1.25}
+
+\hd{Cost (Step 4c)}
+{\small Per answer: \underline{\hspace{1.2cm}} tokens in \enspace\textperiodcentered\enspace \underline{\hspace{1cm}} s \enspace\textperiodcentered\enspace $\approx$\,\$\,\underline{\hspace{1.2cm}} \hfill Per month (2\,000 questions/day): \$\,\underline{\hspace{1.5cm}}\\[8pt]
+With $k=10$: \$\,\underline{\hspace{1.3cm}}/month \hfill With 800-word chunks: \$\,\underline{\hspace{1.3cm}}/month \hfill Worth it? \underline{\hspace{3.5cm}}}
 
 \hd{Three observations for the debrief}
 {\small\color{muted}Form: ``Q\ldots{} failed because \ldots, which is a retrieval / generation / question problem.''}\par\smallskip
 
 \begin{tabularx}{\linewidth}{@{}cY@{}}
-1. & \rule[-0.2cm]{0pt}{1.2cm}\\ \cmidrule{2-2}
-2. & \rule[-0.2cm]{0pt}{1.2cm}\\ \cmidrule{2-2}
-3. & \rule[-0.2cm]{0pt}{1.2cm}\\ \cmidrule{2-2}
+1. & \rule[-0.2cm]{0pt}{1.0cm}\\ \cmidrule{2-2}
+2. & \rule[-0.2cm]{0pt}{1.0cm}\\ \cmidrule{2-2}
+3. & \rule[-0.2cm]{0pt}{1.0cm}\\ \cmidrule{2-2}
 \end{tabularx}
 \end{document}
