@@ -13,7 +13,7 @@ Hands-on notebooks for the course **RAG in Practice: from yesterday's patches to
 | Lab | Topic | Notebook | Handout |
 |---|---|---|---|
 | 1 | Build a basic RAG, then watch it fail | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/myhaispace/RAG-labs/blob/main/lab1/lab1_basic_rag.ipynb) | [PDF](lab1/lab1_handout.pdf) |
-| 2 | *coming soon* | | |
+| 2 | Break it, then fix it: six failure scenarios, hybrid search, a reranker | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/myhaispace/RAG-labs/blob/main/lab2/lab2_break_and_fix.ipynb) | [PDF](lab2/lab2_handout.pdf) |
 | 3 | *coming soon* | | |
 
 **Option 2 — clone.**
@@ -21,7 +21,7 @@ Hands-on notebooks for the course **RAG in Practice: from yesterday's patches to
 ```bash
 git clone https://github.com/myhaispace/RAG-labs.git
 cd RAG-labs
-pip install sentence-transformers scikit-learn pandas anthropic
+pip install sentence-transformers scikit-learn pandas anthropic rank_bm25 pypdf
 jupyter notebook lab1/lab1_basic_rag.ipynb
 ```
 
@@ -40,4 +40,8 @@ lab1/
   lab1_basic_rag.ipynb   # the notebook (the corpus is embedded, no download needed)
   lab1_handout.pdf       # instructions and observation sheet
   corpus/                # the same fictional documents, readable on GitHub
+lab2/
+  lab2_break_and_fix.ipynb
+  lab2_handout.pdf
+  corpus/                # Lab 1 corpus + a draft amendment and a scanned PDF
 ```

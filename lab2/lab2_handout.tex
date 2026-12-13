@@ -1,0 +1,152 @@
+% =====================================================================
+%  RAG in Practice -- Instructor guide
+%  Lab 2 participant handout (instructor only)
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\newcommand{\instructor}{Prof.~Mounir Ghogho}
+\newcommand{\coursedates}{[Dates to be confirmed]}
+\newcommand{\venue}{College of Computing, UM6P}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default,semibold]{sourcesanspro}
+\usepackage[a4paper,margin=2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx,booktabs,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{0F2A4A}
+\definecolor{blue}{HTML}{1F4E8C}
+\definecolor{sky}{HTML}{E7EEF7}
+\definecolor{mist}{HTML}{F4F7FB}
+\definecolor{amber}{HTML}{D9822B}
+\definecolor{teal}{HTML}{16827A}
+\definecolor{plum}{HTML}{5B3F8C}
+\definecolor{muted}{HTML}{6B7A8C}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.4em}
+\newlist{todo}{itemize}{1}
+\setlist[todo]{label=$\square$,itemsep=1pt,topsep=2pt,leftmargin=1.6em}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}[\vspace{-2pt}{\color{blue!40}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{9pt}{0pt}
+\titleformat{\subsection}{\large\bfseries\color{blue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{muted}\footnotesize RAG in Practice \textperiodcentered{} Lab 2 participant handout}
+\fancyfoot[R]{\color{muted}\footnotesize\thepage}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\lead}[1]{\textbf{\color{navy}#1}\enspace}
+\newcommand{\brk}[1]{\par{\color{muted}\itshape #1}\par}
+\newtcolorbox{tipbox}[1]{enhanced,colback=mist,frame hidden,borderline west={3pt}{0pt}{#1},arc=2pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\newcommand{\file}[1]{\texttt{\small #1}}
+
+
+\newcommand{\ok}{{\color{teal}\ding{51}}}
+\newcommand{\trap}[1]{\par\textbf{\color{amber}Trap.}\enspace #1\par}
+\usepackage{pifont}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\Large\bfseries\color{navy}#1}\par\vspace{-3pt}{\color{blue!40}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{tcolorbox}[enhanced,colback=navy,colupper=white,frame hidden,arc=0pt,left=14pt,right=14pt,top=10pt,bottom=10pt]
+{\small\color{amber}\bfseries RAG IN PRACTICE \textperiodcentered{} DAY 1 AFTERNOON \textperiodcentered{} 75 MINUTES \textperiodcentered{} IN PAIRS}\\[2pt]
+{\huge\bfseries Lab 2: break it, then fix it}\\[4pt]
+{\small \instructor \quad\textbar\quad \venue}
+\end{tcolorbox}
+
+\lead{Goal.} Provoke six known failures on purpose, name each one, then add hybrid search and a reranker and \emph{measure} what really changes. Your deliverable: a named failure for each scenario, and a count of how many questions each fix improved.
+
+\begin{tipbox}{amber}
+\textbf{All documents are fictional.} The buyer Atlas Phosphates SA, Suppliers X--W and contracts S-14, S-15, S-41 are invented. \textbf{Never paste real company documents into Colab or an external API.}
+\end{tipbox}
+
+\hd{Getting started}
+\begin{enumerate}[itemsep=0pt]
+\item Open \file{lab2/lab2\_break\_and\_fix.ipynb} from \textbf{github.com/myhaispace/RAG-labs} with \textbf{Open in Colab}, then \textbf{File $\to$ Save a copy in Drive}.
+\item Keep \file{EMBEDDER="e5"}. Choose \file{GEN\_BACKEND} as in Lab 1 (key in Colab \textbf{Secrets}, or \file{"local"}, or \file{"none"}).
+\item Run the cells top to bottom. The corpus is the Lab 1 corpus plus an unsigned \textbf{draft} of Amendment 3 and a \textbf{scanned} price table.
+\end{enumerate}
+
+\hd{The steps}
+{\small\begin{tabularx}{\linewidth}{@{}clcY@{}}
+\toprule
+& \textbf{Step} & \textbf{Time} & \textbf{What to do and look for}\\
+\midrule
+0 & Setup & 5 min & Run the Lab 1 pipeline cell. Which document has 0 words?\\
+1 & Golden set & 5 min & 12 questions with gold passages. Note the baseline recall@5.\\
+2 & Break it & 30 min & Six scenarios, about 5 minutes each. Look at the sources first; name the failure.\\
+3 & Fix it & 25 min & BM25, hybrid search (RRF), reranker. Compare recall@5, MRR and ms/question. Count.\\
+4 & Wrap-up & 10 min & Which board cards move, with what evidence?\\
+$\star$ & Going further & as time allows & OCR, metadata for drafts, tuning, your own questions.\\
+\bottomrule
+\end{tabularx}}
+
+\hd{The failure taxonomy}
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
+\textbf{Retrieval miss} & the right passage is not among the sources at all (or was never indexed)\\
+\textbf{Ranking error} & it is retrieved, but too low to be sent to the model\\
+\textbf{Context overload} & too much text sent: the answer is buried, cost and latency rise\\
+\textbf{Unfaithful answer} & the sources are there (or missing) and the model says something else\\
+\textbf{Stale or unauthorised source} & an old, draft or forbidden document is used as if it were current\\
+\end{tabularx}}
+
+\hd{Three rules}
+\begin{enumerate}[itemsep=0pt]
+\item \textbf{Sources before answers.} Diagnose which half failed before proposing a fix.
+\item \textbf{Count, don't cherry-pick.} ``On how many of the 12 questions did it help, and on how many did it hurt?''
+\item \textbf{Every gain has a price.} Note the milliseconds per question next to each recall figure.
+\end{enumerate}
+
+\newpage
+\hd{Scenario sheet \hfill {\normalsize\color{muted}Pair: \underline{\hspace{6cm}}}}
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}YL{3.2cm}@{}}
+\toprule
+\textbf{Scenario} & \textbf{What you saw (sources first, then answer)} & \textbf{Failure type}\\
+\midrule
+A\enspace Chunks of 30 / 800 words & & \rule[-1.15cm]{0pt}{1.65cm}\\
+B\enspace Arabic question & & \rule[-1.15cm]{0pt}{1.65cm}\\
+C\enspace Scanned price table & & \rule[-1.15cm]{0pt}{1.65cm}\\
+D\enspace Draft vs signed; v3 vs v4 & & \rule[-1.15cm]{0pt}{1.65cm}\\
+E\enspace Unanswerable questions & & \rule[-1.15cm]{0pt}{1.65cm}\\
+F\enspace Identifier ``S-14 article 7.4'' & & \rule[-1.15cm]{0pt}{1.65cm}\\
+\bottomrule
+\end{tabularx}}
+
+\hd{Measurements (golden set, 12 questions)}
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}YYYY@{}}
+\toprule
+\textbf{Method} & \textbf{recall@5} & \textbf{MRR} & \textbf{ms / question} & \textbf{Questions fixed / broken}\\
+\midrule
+Dense (baseline) & \hspace{1cm}/12 & & & ---\rule[-0.3cm]{0pt}{0.8cm}\\
+BM25 & \hspace{1cm}/12 & & & \rule[-0.3cm]{0pt}{0.8cm}\\
+Hybrid (RRF) & \hspace{1cm}/12 & & & \rule[-0.3cm]{0pt}{0.8cm}\\
+Hybrid + reranker & \hspace{1cm}/12 & & & \rule[-0.3cm]{0pt}{0.8cm}\\
+\bottomrule
+\end{tabularx}}
+
+\hd{For the debrief}
+{\small
+\renewcommand{\arraystretch}{2.6}
+\begin{tabularx}{\linewidth}{@{}L{6.2cm}Y@{}}
+Failures that \textbf{no ranking fix} solved, and why: & \\ \cmidrule{2-2}
+Board card we would move, with our evidence: & \\ \cmidrule{2-2}
+Scenario that would hit our own use case first: & \\ \cmidrule{2-2}
+\end{tabularx}}
+\end{document}
