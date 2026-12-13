@@ -77,7 +77,7 @@
 \hd{Getting started}
 \begin{enumerate}[itemsep=0pt]
 \item Open \file{lab3/lab3\_evaluate.ipynb} from \textbf{github.com/myhaispace/RAG-labs} with \textbf{Open in Colab}; \textbf{File $\to$ Save a copy in Drive}.
-\item Keep \file{EMBEDDER="e5"}. The judge needs a model: \file{GEN\_BACKEND="claude"} (key in \textbf{Secrets}) or \file{"local"}.
+\item Keep \file{EMBEDDER="e5"}. The judge needs a model: \file{JUDGE\_BACKEND="claude"} (key in \textbf{Secrets}) or \file{"local"} (try Qwen2.5-7B: a judge from another family).
 \item New in the corpus: an \textbf{ERP extract} of 2025 sulfur receipts, one row per cargo. Some questions need documents, some the ERP, some both.
 \end{enumerate}
 
@@ -99,7 +99,7 @@ $\star$ & Going further & --- & Repeat runs, route accuracy, contextual headers,
 
 \hd{Writing good golden questions}
 \begin{itemize}[itemsep=0pt]
-\item Write them \textbf{as a buyer would}: short, sometimes vague, sometimes in French or Arabic.
+\item Write them \textbf{as a buyer would}: short, sometimes vague, sometimes in French, sometimes in English.
 \item Give \textbf{the source} (document and a phrase) and \textbf{key facts}, not just an answer: you need both to score retrieval and answers separately.
 \item Cover the \textbf{categories}: lookup, multilingual, identifier, versions, multi-doc, table/ERP, unanswerable. At least two unanswerable.
 \item Unanswerable means the corpus truly does not contain it. The correct answer is ``I cannot answer''.
