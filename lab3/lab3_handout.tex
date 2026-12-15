@@ -77,7 +77,7 @@
 \hd{Getting started}
 \begin{enumerate}[itemsep=0pt]
 \item Open \file{lab3/lab3\_evaluate.ipynb} from \textbf{github.com/myhaispace/RAG-labs} with \textbf{Open in Colab}; \textbf{File $\to$ Save a copy in Drive}.
-\item Keep \file{EMBEDDER="e5"}. The judge needs a model: \file{JUDGE\_BACKEND="claude"} (key in \textbf{Secrets}) or \file{"local"} (try Qwen2.5-7B: a judge from another family).
+\item Keep \file{EMBEDDER="e5"}. The judge needs a model: \file{JUDGE\_BACKEND="claude"} (key in \textbf{Secrets}) or \file{"local"} (try Qwen2.5-7B: a judge from another family). Answers run on Haiku, the judge on Sonnet.
 \item New in the corpus: an \textbf{ERP extract} of 2025 sulfur receipts, one row per cargo. Some questions need documents, some the ERP, some both.
 \end{enumerate}
 
@@ -93,7 +93,7 @@
 4 & Judge the judge & 15 min & Label 10 answers yourselves; agreement and kappa; position and verbosity test.\\
 5 & Compare A and B & 10 min & With and without reranker: accuracy, 95\% interval, questions that changed, cost.\\
 6 & Decide & 5 min & Is the difference real? Is it worth its cost?\\
-$\star$ & Going further & --- & Long context (start here), repeat runs, route, headers, a better judge.\\
+$\star$ & Going further & --- & Long context (start here), repeats, routing, headers, judge, an agent.\\
 \bottomrule
 \end{tabularx}}
 

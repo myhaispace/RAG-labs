@@ -29,7 +29,7 @@ jupyter notebook lab1/lab1_basic_rag.ipynb
 
 Each notebook has a `GEN_BACKEND` switch in its first cell:
 
-- `"claude"` — hosted model through the Anthropic API. In Colab, add your key under **Secrets** as `ANTHROPIC_API_KEY`; locally, set the environment variable.
+- `"claude"` — hosted model through the Anthropic API. In Colab, add your key under **Secrets** as `ANTHROPIC_API_KEY`; locally, set the environment variable. Answers use Claude Haiku 5.5 (fast, low cost); in Lab 3 the judge and the agent use Claude Sonnet 5.5. Each answer prints its tokens, seconds and estimated cost.
 - `"local"` — an open-weight model running in Colab (T4 GPU runtime). `LOCAL_MODEL` picks the size: Qwen2.5-1.5B-Instruct (default, fast) or Qwen2.5-7B-Instruct (better answers, loaded in 4-bit, 10–30 s per answer). In Lab 3, `JUDGE_BACKEND` can use a different model for the judge than for the answers.
 - `"none"` — no model; prints the prompt that would be sent.
 
