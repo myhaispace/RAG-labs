@@ -77,7 +77,7 @@
 \hd{Getting started}
 \begin{enumerate}[itemsep=0pt]
 \item Open \file{lab3/lab3\_evaluate.ipynb} from \textbf{github.com/myhaispace/RAG-labs} with \textbf{Open in Colab}; \textbf{File $\to$ Save a copy in Drive}.
-\item Keep \file{EMBEDDER="e5"}. The judge needs a model: \file{JUDGE\_BACKEND="claude"} (key in \textbf{Secrets}) or \file{"local"} (try Qwen2.5-7B: a judge from another family). Answers run on Haiku, the judge on Sonnet.
+\item Keep \file{EMBEDDER="e5"}. The judge needs a model: \file{JUDGE\_BACKEND="claude"} or \file{"local"} (try Qwen2.5-7B: a judge from another family). Answers run on Haiku, the judge on Sonnet. For \file{"claude"}, put \file{ANTHROPIC\_API\_KEY} in Colab \textbf{Secrets} as in Lab 1. Never paste the key into a cell: the notebook stops with a warning if it finds one.
 \item New in the corpus: an \textbf{ERP extract} of 2025 sulfur receipts, one row per cargo. Some questions need documents, some the ERP, some both.
 \end{enumerate}
 
