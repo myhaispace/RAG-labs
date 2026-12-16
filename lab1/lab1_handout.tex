@@ -79,7 +79,7 @@
 \item Open the notebook \file{lab1\_basic\_rag.ipynb} from the course repository \textbf{github.com/myhaispace/RAG-labs} with the \textbf{Open in Colab} button, then \textbf{File $\to$ Save a copy in Drive}.
 \item In the first code cell, choose a generator, \file{GEN\_BACKEND}:
   \begin{itemize}
-  \item \file{"claude"}: click the key icon (\textbf{Secrets}) in Colab's left bar, add \file{ANTHROPIC\_API\_KEY} with the key you were given, and switch on \emph{Notebook access}. Never paste the key into a cell: a saved or shared notebook would keep it.
+  \item \file{"claude"}: click the key icon (\textbf{Secrets}) in Colab's left bar, add \file{ANTHROPIC\_API\_KEY} with the key you were given, and switch on \emph{Notebook access}. Never paste the key into a cell: a saved or shared notebook would keep it, and the notebook stops with a warning if it finds one.
   \item \file{"local"}: first set \textbf{Runtime $\to$ Change runtime type $\to$ T4 GPU}. Default \file{Qwen2.5-1.5B}; for better answers set \file{LOCAL\_MODEL} to \file{Qwen2.5-7B} (10--30\,s each). Nothing leaves Colab.
   \item \file{"none"}: no model; you see the exact prompt that would be sent. Enough for Steps 1--3.
   \end{itemize}
